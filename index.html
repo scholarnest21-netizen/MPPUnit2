@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Management Environment — ScholarNest</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1f3d;
+    --navy-mid: #162850;
+    --navy-light: #1e3a6e;
+    --amber: #e8a020;
+    --amber-light: #f5c050;
+    --cream: #fdf8f0;
+    --white: #ffffff;
+    --text: #1a2340;
+    --text-muted: #4a5568;
+    --border: #e2e8f0;
+    --success: #2d7d52;
+    --card-bg: #ffffff;
+    --section-bg: #f7f9fc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* ── TOP NAV ── */
+  .topbar {
+    background: var(--navy);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  /* ScholarNest SVG Logo */
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+
+  .logo-text span {
+    color: var(--amber);
+  }
+
+  .topbar-nav {
+    display: flex;
+    gap: 0.2rem;
+  }
+
+  .topbar-nav a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.4rem 0.7rem;
+    border-radius: 4px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .topbar-nav a:hover {
+    color: var(--amber);
+    background: rgba(255,255,255,0.08);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #2a4a8a 100%);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(232,160,32,0.2);
+    border: 1px solid var(--amber);
+    color: var(--amber-light);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--amber);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: center;
+  }
+
+  .chip {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.85);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    backdrop-filter: blur(4px);
+  }
+
+  /* ── LAYOUT ── */
+  .page-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section {
+    padding: 4rem 0;
+  }
+
+  .section-alt { background: var(--section-bg); }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  .icon-amber { background: rgba(232,160,32,0.15); }
+  .icon-blue { background: rgba(30,58,110,0.12); }
+  .icon-green { background: rgba(45,125,82,0.12); }
+  .icon-purple { background: rgba(100,60,160,0.1); }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+
+  .section-header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  /* ── CARDS ── */
+  .card-grid {
+    display: grid;
+    gap: 1.2rem;
+  }
+
+  .card-grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .card-grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card-grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  }
+
+  .card-accent {
+    border-left: 4px solid var(--amber);
+    border-radius: 0 14px 14px 0;
+  }
+
+  .card-accent-blue {
+    border-left: 4px solid var(--navy-light);
+    border-radius: 0 14px 14px 0;
+  }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .card p, .card li {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .card ul { padding-left: 1.1rem; }
+  .card li { margin-bottom: 0.3rem; }
+
+  /* ── CULTURE LAYERS DIAGRAM ── */
+  .culture-diagram {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .culture-diagram h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--navy);
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── CULTURE TYPE CARDS ── */
+  .culture-type-card {
+    border-radius: 14px;
+    padding: 1.5rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ct-baseball { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+  .ct-club { background: linear-gradient(135deg, #1a6e3c, #27ae60); }
+  .ct-academy { background: linear-gradient(135deg, #1a5276, #2980b9); }
+  .ct-fortress { background: linear-gradient(135deg, #5d4037, #8d6e63); }
+
+  .culture-type-card h3 {
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .culture-type-card p, .culture-type-card li {
+    color: rgba(255,255,255,0.88);
+    font-size: 0.85rem;
+  }
+
+  .culture-type-card ul { padding-left: 1rem; }
+  .culture-type-card li { margin-bottom: 0.3rem; }
+
+  .ct-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.8rem;
+    opacity: 0.25;
+  }
+
+  /* ── INLINE HIGHLIGHT ── */
+  .highlight-box {
+    background: linear-gradient(135deg, #0f1f3d, #1e3a6e);
+    border-radius: 14px;
+    padding: 2rem;
+    color: white;
+    margin: 1.5rem 0;
+  }
+
+  .highlight-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--amber);
+    margin-bottom: 0.8rem;
+  }
+
+  .highlight-box p { color: rgba(255,255,255,0.85); font-size: 0.92rem; }
+
+  .quote-card {
+    background: var(--cream);
+    border-left: 5px solid var(--amber);
+    padding: 1.2rem 1.5rem;
+    border-radius: 0 10px 10px 0;
+    font-style: italic;
+    color: var(--navy);
+    font-size: 0.95rem;
+    margin: 1rem 0;
+  }
+
+  /* ── COMPARE TABLE ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    font-size: 0.88rem;
+  }
+
+  .compare-table thead tr {
+    background: var(--navy);
+    color: white;
+  }
+
+  .compare-table th {
+    padding: 1rem 1.2rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+  }
+
+  .compare-table td {
+    padding: 0.85rem 1.2rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+    vertical-align: top;
+  }
+
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:nth-child(even) td { background: #f8fafc; }
+
+  .compare-table .col-label {
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  /* ── STAGES FLOW ── */
+  .stages-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .stage-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    padding: 1.2rem 0;
+    position: relative;
+  }
+
+  .stage-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 22px;
+    top: 52px;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--amber), var(--navy-light));
+  }
+
+  .stage-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--amber);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    border: 2px solid var(--amber);
+    position: relative;
+    z-index: 1;
+  }
+
+  .stage-content h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--navy);
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .stage-content p {
+    color: var(--text-muted);
+    font-size: 0.87rem;
+  }
+
+  /* ── TAG LIST ── */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+  }
+
+  .tag {
+    background: rgba(232,160,32,0.1);
+    border: 1px solid rgba(232,160,32,0.3);
+    color: #7a4f00;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+
+  .tag-blue {
+    background: rgba(30,58,110,0.08);
+    border-color: rgba(30,58,110,0.2);
+    color: var(--navy-light);
+  }
+
+  /* ── ISRO CALLOUT ── */
+  .isro-callout {
+    background: linear-gradient(135deg, #fff9ee, #fff3d6);
+    border: 2px solid var(--amber);
+    border-radius: 16px;
+    padding: 2rem;
+    margin: 2rem 0;
+  }
+
+  .isro-callout h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--navy);
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .isro-callout .source-badge {
+    background: var(--amber);
+    color: var(--navy);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .isro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 1.2rem;
+  }
+
+  .isro-pillar {
+    background: white;
+    border-radius: 10px;
+    padding: 1.1rem;
+    border-left: 3px solid var(--amber);
+  }
+
+  .isro-pillar h4 {
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .isro-pillar p {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+  }
+
+  /* ── AI SECTION SPECIAL ── */
+  .ai-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .ai-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.3rem;
+    border: 1px solid #e0e7ff;
+    border-top: 3px solid;
+  }
+
+  .ai-card:nth-child(1) { border-top-color: #6366f1; }
+  .ai-card:nth-child(2) { border-top-color: #0ea5e9; }
+  .ai-card:nth-child(3) { border-top-color: #10b981; }
+  .ai-card:nth-child(4) { border-top-color: #f59e0b; }
+  .ai-card:nth-child(5) { border-top-color: #ef4444; }
+  .ai-card:nth-child(6) { border-top-color: #8b5cf6; }
+
+  .ai-card h4 {
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 0.92rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .ai-card p {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    font-size: 0.85rem;
+  }
+
+  footer strong { color: var(--amber); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--amber), transparent);
+    margin: 1rem 0;
+    opacity: 0.4;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .topbar-nav { display: none; }
+    .hero { padding: 3.5rem 1.5rem 3rem; }
+    .section { padding: 2.5rem 0; }
+  }
+
+  /* ── SCROLL INDICATOR ── */
+  .scroll-progress {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--amber), var(--amber-light));
+    z-index: 99;
+    width: 0%;
+    transition: width 0.1s;
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- TOP NAV -->
+<nav class="topbar">
+  <a href="#" class="logo">
+    <!-- ScholarNest Logo SVG -->
+    <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="36" height="36" rx="8" fill="#e8a020"/>
+      <!-- Nest/book icon -->
+      <path d="M8 24 Q18 14 28 24" stroke="white" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M10 26 Q18 16 26 26" stroke="white" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.6"/>
+      <!-- Mortarboard top -->
+      <polygon points="18,8 27,13 18,18 9,13" fill="white"/>
+      <line x1="27" y1="13" x2="27" y2="19" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="27" cy="20" r="1.5" fill="white"/>
+    </svg>
+    <span class="logo-text">Scholar<span>Nest</span></span>
+  </a>
+  <div class="topbar-nav">
+    <a href="#sociocultural">Socio-cultural</a>
+    <a href="#economic">Economic</a>
+    <a href="#task">Task Env</a>
+    <a href="#legal">Legal-Political</a>
+    <a href="#orgenv">Org-Environment</a>
+    <a href="#international">International</a>
+    <a href="#technology">Technology & AI</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">📚 MBA / BBA Management Notes</div>
+  <h1>Business <em>Environment</em><br>& Management</h1>
+  <p class="hero-sub">A comprehensive visual guide covering Socio-cultural, Economic, Task, Legal-Political, International, and Technological environments.</p>
+  <div class="hero-chips">
+    <span class="chip">🌍 Socio-cultural</span>
+    <span class="chip">💹 Economic</span>
+    <span class="chip">⚙️ Task Environment</span>
+    <span class="chip">⚖️ Legal-Political</span>
+    <span class="chip">🌐 International</span>
+    <span class="chip">🤖 AI & Technology</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- SECTION 1: SOCIO-CULTURAL -->
+<!-- ═══════════════════════════════════ -->
+<section class="section" id="sociocultural">
+  <div class="page-wrap">
+    <div class="section-header">
+      <div class="section-icon icon-amber">🧑‍🤝‍🧑</div>
+      <div>
+        <h2>Socio-cultural Environment</h2>
+        <p>Demographic factors, generational dynamics, cultural layers, and corporate culture types</p>
+      </div>
+    </div>
+
+    <!-- Demographic & Gen Z -->
+    <div class="card-grid card-grid-2" style="margin-bottom:2rem">
+      <div class="card card-accent">
+        <h3>📊 Demographic Factors</h3>
+        <ul>
+          <li>Population density and diversity</li>
+          <li>Age distribution and education levels</li>
+          <li>Workforce composition and structure</li>
+          <li>Urban vs rural population spread</li>
+        </ul>
+      </div>
+      <div class="card card-accent">
+        <h3>⚡ Generation Z in the Workforce</h3>
+        <p style="margin-bottom:0.6rem">Generation Z is rapidly increasing its presence in modern workplaces. Key traits:</p>
+        <ul>
+          <li>Values <strong>authenticity</strong> above all</li>
+          <li>Wants <strong>greater liberty</strong> at workplace and in life</li>
+          <li>Entrepreneurial and pragmatic mindset</li>
+          <li>Differs fundamentally from previous generations</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Three Layers of Culture -->
+    <div class="culture-diagram">
+      <h3>🔵 The Three Layers of Organisational Culture</h3>
+      <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%;margin:0 auto;display:block">
+        <!-- Outermost -->
+        <ellipse cx="300" cy="160" rx="280" ry="140" fill="#e8a020" opacity="0.15" stroke="#e8a020" stroke-width="2"/>
+        <!-- Middle -->
+        <ellipse cx="300" cy="160" rx="190" ry="95" fill="#1e3a6e" opacity="0.12" stroke="#1e3a6e" stroke-width="2"/>
+        <!-- Inner -->
+        <ellipse cx="300" cy="160" rx="100" ry="50" fill="#0f1f3d" opacity="0.18" stroke="#0f1f3d" stroke-width="2"/>
+
+        <!-- Labels Innermost -->
+        <text x="300" y="152" text-anchor="middle" font-family="Playfair Display,serif" font-size="13" font-weight="700" fill="#0f1f3d">INNERMOST</text>
+        <text x="300" y="170" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#334155">Human Nature · Relationships</text>
+        <text x="300" y="183" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#334155">Org-Environment Interface</text>
+
+        <!-- Labels Middle -->
+        <text x="162" y="105" text-anchor="middle" font-family="Playfair Display,serif" font-size="12" font-weight="700" fill="#1e3a6e">MIDDLE</text>
+        <text x="162" y="120" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#334155">Mission · Vision · Values</text>
+
+        <!-- Labels Outermost -->
+        <text x="490" y="80" text-anchor="middle" font-family="Playfair Display,serif" font-size="12" font-weight="700" fill="#a06010">OUTERMOST</text>
+        <text x="490" y="95" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#334155">Visible to All</text>
+
+        <!-- Arrows pointing to outer ring elements -->
+        <line x1="110" y1="210" x2="150" y2="245" stroke="#e8a020" stroke-width="1.5" stroke-dasharray="4"/>
+        <text x="50" y="255" font-family="Inter,sans-serif" font-size="9.5" fill="#666">🏆 Symbols</text>
+        <text x="50" y="268" font-family="Inter,sans-serif" font-size="9.5" fill="#666">📖 Stories</text>
+        <text x="50" y="281" font-family="Inter,sans-serif" font-size="9.5" fill="#666">🦸 Heroes</text>
+
+        <line x1="490" y1="210" x2="450" y2="245" stroke="#e8a020" stroke-width="1.5" stroke-dasharray="4"/>
+        <text x="440" y="255" font-family="Inter,sans-serif" font-size="9.5" fill="#666">🎯 Slogans</text>
+        <text x="440" y="268" font-family="Inter,sans-serif" font-size="9.5" fill="#666">🎉 Ceremonies</text>
+        <text x="440" y="281" font-family="Inter,sans-serif" font-size="9.5" fill="#666">🏢 Office Layout</text>
+      </svg>
+    </div>
+
+    <!-- Cultural Elements Detail -->
+    <div class="card-grid card-grid-3" style="margin-bottom:2rem">
+      <div class="card">
+        <h3>🔣 Symbol</h3>
+        <p>An object, act, or event that conveys meaning to others — symbolizing fun, commitment, excellence, and organizational values.</p>
+      </div>
+      <div class="card">
+        <h3>📖 Story</h3>
+        <p>A narrative based on true events repeated frequently and shared by employees, reinforcing the organization's culture and values.</p>
+      </div>
+      <div class="card">
+        <h3>🦸 Heroes</h3>
+        <p>A figure who exemplifies the deeds, character, and attributes of a strong culture — someone the organization looks up to.</p>
+      </div>
+      <div class="card">
+        <h3>🎯 Slogan</h3>
+        <p>A phrase that succinctly expresses key value. Examples: <em>"Excellence Through People"</em>, <em>"You don't have to please the boss, you have to delight customers."</em></p>
+      </div>
+      <div class="card">
+        <h3>🎉 Ceremonies</h3>
+        <p>Planned events that make up a special occasion, conducted for the benefit of an audience — such as major awards or annual recognitions.</p>
+      </div>
+      <div class="card">
+        <h3>🏛️ Middle & Inner Layers</h3>
+        <p><strong>Middle:</strong> Mission, Vision, and Values.<br><strong>Inner:</strong> Human nature, relationships, and the organization-environment interface.</p>
+      </div>
+    </div>
+
+    <!-- Adaptive vs Unadaptive -->
+    <div style="margin-bottom:2rem">
+      <h3 style="font-family:'Playfair Display',serif;color:var(--navy);font-size:1.3rem;margin-bottom:1rem;">🔄 Adaptive vs. Unadaptive Corporate Culture</h3>
+      <div class="card-grid card-grid-2">
+        <div class="card" style="border-top:3px solid #2d7d52">
+          <h3 style="color:#2d7d52">✅ Adaptive Culture</h3>
+          <ul>
+            <li>Managers pay close attention to all constituencies, <strong>especially customers</strong></li>
+            <li>Initiate change when necessary</li>
+            <li>Care deeply about customers, employees, and stockholders</li>
+            <li>Strongly value people and processes that create useful change</li>
+          </ul>
+        </div>
+        <div class="card" style="border-top:3px solid #c0392b">
+          <h3 style="color:#c0392b">❌ Unadaptive Culture</h3>
+          <ul>
+            <li>Managers behave <strong>insularly, politically, and bureaucratically</strong></li>
+            <li>Don't adjust strategies to changing environment</li>
+            <li>Care primarily about themselves and their work-groups</li>
+            <li>Resistant to change and external input</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Four Culture Types -->
+    <h3 style="font-family:'Playfair Display',serif;color:var(--navy);font-size:1.3rem;margin-bottom:1rem;">🏛️ Four Types of Corporate Culture</h3>
+    <div class="card-grid card-grid-4" style="margin-bottom:2rem">
+      <div class="culture-type-card ct-baseball">
+        <div class="ct-badge">⚾</div>
+        <h3>Baseball Team</h3>
+        <ul>
+          <li>High-risk decision making</li>
+          <li>Fast feedback loops</li>
+          <li>Talent, performance & innovation rewarded</li>
+          <li>Zero tolerance for mediocrity</li>
+          <li>Mediocre performers dropped quickly</li>
+        </ul>
+      </div>
+      <div class="culture-type-card ct-club">
+        <div class="ct-badge">🏌️</div>
+        <h3>Club Culture</h3>
+        <ul>
+          <li>Loyalty and commitment awarded</li>
+          <li>Stable and secure environment</li>
+          <li>Values age, experience, seniority</li>
+          <li>Promotes from within</li>
+          <li>Individualists are generalists, cross divisions</li>
+        </ul>
+      </div>
+      <div class="culture-type-card ct-academy">
+        <div class="ct-badge">🎓</div>
+        <h3>Academy Culture</h3>
+        <ul>
+          <li>Hires young recruits for long-term association</li>
+          <li>Slow and steady climb in the organization</li>
+          <li>People specialize deeply within one division</li>
+          <li>High level of expertise in a particular area</li>
+          <li>Examples: GM, Ford, Coca-Cola</li>
+        </ul>
+      </div>
+      <div class="culture-type-card ct-fortress">
+        <div class="ct-badge">🏰</div>
+        <h3>Fortress Culture</h3>
+        <ul>
+          <li>Little job security</li>
+          <li>Limited professional growth opportunity</li>
+          <li>Companies restructure and downsize frequently</li>
+          <li>Survival-focused adaptation to environment</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Symbolic Leaders -->
+    <div class="highlight-box">
+      <h3>🌟 Symbolic Leaders</h3>
+      <p>Symbolic leaders define and use <strong style="color:var(--amber-light)">signals and symbols to influence culture</strong>. They articulate a vision that generates excitement. They ensure that symbols, ceremonies, and slogans match their value system. Most importantly — <em>they walk the talk.</em></p>
+    </div>
+
+    <!-- ISRO Case Study -->
+    <div class="isro-callout">
+      <h3>🚀 Case Study: ISRO's Organisational Culture <span class="source-badge">Indian Management · Aug 2019</span></h3>
+      <p style="font-size:0.9rem;color:var(--text-muted)">Written by J Ravisankar, Head HRD, Space Applications Centre, Ahmedabad. ISRO was formally established on 15 August 1969 under the visionary leadership of Dr Vikram A Sarabhai. From a sounding rocket in 1963, it grew into one of the six space-faring countries in the world.</p>
+      <div class="isro-grid">
+        <div class="isro-pillar">
+          <h4>💡 Independent Thinking</h4>
+          <p>Robust project review mechanisms (Baseline Design Review, Preliminary Design Review, Mission Readiness Review). Any individual — including new joinees — has the "right to ask." Arguments on technical aspects are encouraged and never taken personally.</p>
+        </div>
+        <div class="isro-pillar">
+          <h4>🔬 Support for Innovation</h4>
+          <p>Failures treated as learning platforms — the same failure is never repeated. Prof Satish Dhawan taking responsibility for SLV-3 failure is a classic example. Leadership attitude: <em>"You can do; you can fail."</em></p>
+        </div>
+        <div class="isro-pillar">
+          <h4>📚 Inherent Learning Platforms</h4>
+          <p>Asking good questions is central to learning. Unstructured and structured platforms exist at all levels. Challenging tasks and limitations on space technology serve as drivers of innovation.</p>
+        </div>
+        <div class="isro-pillar">
+          <h4>👨‍👩‍👧 Family Culture</h4>
+          <p>ISRO is an amalgamation of teams with a feeling of oneness. Treating everybody equal and acknowledging contributions of all — technical and administrative — to the success of a mission.</p>
+        </div>
+        <div class="isro-pillar">
+          <h4>🗣️ Open Communication</h4>
+          <p>Easy communication flow across individuals, divisions, and centres. Less bureaucracy and less hierarchy. Freedom to propose new ideas. Superordinate goals are imbibed by all.</p>
+        </div>
+        <div class="isro-pillar">
+          <h4>🏆 Cultural Foundation</h4>
+          <p>Dr Sarabhai and Prof Dhawan laid the strong cultural foundation in ISRO's early stage. Successive leaders strengthened cultural dimensions. Respecting elders and their wisdom is embedded.</p>
+        </div>
+      </div>
+      <div class="quote-card" style="margin-top:1rem">
+        "The essence of our culture is: treating everybody equal and acknowledging the contributions of all people (both technical and administrative) to the success of a mission."
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- SECTION 2: ECONOMIC ENVIRONMENT -->
+<!-- ═══════════════════════════════════ -->
+<section class="section section-alt" id="economic">
+  <div class="page-wrap">
+    <div class="section-header">
+      <div class="section-icon icon-blue">💹</div>
+      <div>
+        <h2>Economic Environment</h2>
+        <p>Country classification, GDP, infrastructure, exchange rates, and market conditions</p>
+      </div>
+    </div>
+
+    <div class="card-grid card-grid-3">
+      <div class="card card-accent-blue">
+        <h3>🌍 Country Classification</h3>
+        <ul>
+          <li><strong>Developed</strong> — High income, advanced infrastructure</li>
+          <li><strong>Developing</strong> — Growing economy, emerging markets</li>
+          <li><strong>Underdeveloped</strong> — Low income, limited infrastructure</li>
+        </ul>
+      </div>
+      <div class="card card-accent-blue">
+        <h3>📉 Unemployment Rate</h3>
+        <p>Key economic indicator reflecting labor market health and consumer purchasing power in the economy.</p>
+        <div class="tag-list">
+          <span class="tag tag-blue">Labor Market Health</span>
+          <span class="tag tag-blue">Consumer Spending</span>
+        </div>
+      </div>
+      <div class="card card-accent-blue">
+        <h3>💰 GDP & Per Capita Income</h3>
+        <p>Gross Domestic Product and per capita income determine purchasing power — especially relevant for Indian GDP and Indian Per Capita Income when analyzing market potential.</p>
+      </div>
+      <div class="card card-accent-blue">
+        <h3>🏗️ Infrastructure</h3>
+        <ul>
+          <li>Highways and railroads</li>
+          <li>Airports and ports</li>
+          <li>Communication facilities</li>
+          <li>Power supply and utilities</li>
+        </ul>
+      </div>
+      <div class="card card-accent-blue">
+        <h3>💱 Exchange Rates</h3>
+        <p>Fluctuations in exchange rates directly affect the cost of imports and exports, influencing profitability and competitive positioning in international markets.</p>
+      </div>
+      <div class="card card-accent-blue">
+        <h3>🛒 Resource & Product Markets</h3>
+        <p>Availability of raw materials, skilled labor, and the accessibility of product markets all shape an organization's operational and strategic decisions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- SECTION 3: TASK ENVIRONMENT -->
+<!-- ═══════════════════════════════════ -->
+<section class="section" id="task">
+  <div class="page-wrap">
+    <div class="section-header">
+      <div class="section-icon icon-amber">⚙️</div>
+      <div>
+        <h2>Task Environment</h2>
+        <p>Customers, Competitors, Suppliers, and the Labor Market — the immediate operating environment</p>
+      </div>
+    </div>
+
+    <div class="card-grid card-grid-2">
+      <div class="card" style="border-top:3px solid #2980b9">
+        <h3>👥 Customers</h3>
+        <p>People or organizations who acquire goods or services. Key insight:</p>
+        <ul style="margin-top:0.6rem">
+          <li>Cost of acquiring a <strong>new customer is higher</strong> than retaining an existing one</li>
+          <li>Hence strong emphasis on consumer relationships and loyalty programs</li>
+          <li>Companies focus on customer loyalty and healthy long-term relations</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:3px solid #e74c3c">
+        <h3>⚔️ Competitors</h3>
+        <p>Organizations providing similar goods/services to the same set of consumers.</p>
+        <ul style="margin-top:0.6rem">
+          <li>Intensified competition puts <strong>downward pressure on profits</strong></li>
+          <li>High entry barriers (e.g., pharmaceutical industry) allow higher profits</li>
+          <li>Organizations must develop appropriate competitive strategies</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:3px solid #27ae60">
+        <h3>📦 Suppliers</h3>
+        <p>People or organizations providing raw materials and other inputs.</p>
+        <ul style="margin-top:0.6rem">
+          <li>Good relationships ensure <strong>uninterrupted supply</strong> of quality inputs</li>
+          <li>Cooperation helps save money and maintain quality</li>
+          <li>Speeds products to market at the lowest possible price</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:3px solid #8e44ad">
+        <h3>👷 Labor Market</h3>
+        <p>People available for hire by the organization.</p>
+        <ul style="margin-top:0.6rem">
+          <li>Availability of suitably qualified and <strong>trained manpower</strong></li>
+          <li>Employee unions can significantly influence organizational decisions</li>
+          <li>Skills availability drives location and operational choices</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- SECTION 4: LEGAL-POLITICAL -->
+<!-- ═══════════════════════════════════ -->
+<section class="section section-alt" id="legal">
+  <div class="page-wrap">
+    <div class="section-header">
+      <div class="section-icon icon-purple">⚖️</div>
+      <div>
+        <h2>Legal-Political Environment</h2>
+        <p>Government regulations, political activities, pressure groups, and economic systems</p>
+      </div>
+    </div>
+
+    <div class="card-grid card-grid-2" style="margin-bottom:1.5rem">
+      <div class="card">
+        <h3>📋 Government Regulations</h3>
+        <p style="margin-bottom:0.6rem">Dimensions of government regulations that control the behavior of organizations:</p>
+        <div class="tag-list">
+          <span class="tag">Export & Import Rules</span>
+          <span class="tag">Fair Trade Practices</span>
+          <span class="tag">Occupational Safety</span>
+          <span class="tag">Environmental Protection</span>
+          <span class="tag">Consumer Protection</span>
+          <span class="tag">Product Safety</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>🏛️ Political & Economic Systems</h3>
+        <ul>
+          <li><strong>Capitalism</strong> — Free market, private ownership</li>
+          <li><strong>Socialism</strong> — State ownership of key industries</li>
+          <li><strong>Mixed Economy</strong> — Combination of both (India's model)</li>
+          <li>There can be a variety of <strong>pressure groups</strong> influencing policy</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- SECTION 5: ORG-ENVIRONMENT RELATIONSHIP -->
+<!-- ═══════════════════════════════════ -->
+<section class="section" id="orgenv">
+  <div class="page-wrap">
+    <div class="section-header">
+      <div class="section-icon icon-blue">🔗</div>
+      <div>
+        <h2>Organization–Environment Relationship</h2>
+        <p>How and why organizations adapt to, and actively influence, their external environment</p>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-bottom:2rem">
+      <h3>❓ Why Do Organizations Care About the External Environment?</h3>
+      <p>Because the external environment creates <strong style="color:var(--amber-light)">uncertainty</strong>. Organizations must adapt continuously to survive and grow. The strategies fall into two categories: <em>adapting to</em> the environment, and <em>influencing</em> the environment.</p>
+    </div>
+
+    <div class="card-grid card-grid-2" style="margin-bottom:2rem">
+      <div>
+        <h3 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:1rem">🔄 Adapting to the Environment</h3>
+        <div class="stages-flow">
+          <div class="stage-item">
+            <div class="stage-num">1</div>
+            <div class="stage-content">
+              <h4>Boundary-Spanning Roles</h4>
+              <p>People assume roles to coordinate the organization with key external elements. E.g., marketing dept. works with customers; purchase dept. works with suppliers.</p>
+            </div>
+          </div>
+          <div class="stage-item">
+            <div class="stage-num">2</div>
+            <div class="stage-content">
+              <h4>Forecasting and Planning</h4>
+              <p>Spotting trends and looking for opportunities. Proactively anticipating changes in the environment before they happen.</p>
+            </div>
+          </div>
+          <div class="stage-item">
+            <div class="stage-num">3</div>
+            <div class="stage-content">
+              <h4>Flexible Structure</h4>
+              <p><strong>Organic structure</strong> — loose, flexible, networked, minimum rules, decentralized decision-making — is suited for dynamic environments. <strong>Mechanistic structure</strong> is for stable environments only.</p>
+            </div>
+          </div>
+          <div class="stage-item">
+            <div class="stage-num">4</div>
+            <div class="stage-content">
+              <h4>Mergers and Joint Ventures</h4>
+              <p><strong>Merger:</strong> combination of two or more organizations into one. <strong>Joint Venture:</strong> an alliance or program by two or more organizations for a shared goal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:1rem">📣 Influencing the Environment</h3>
+        <div class="stages-flow">
+          <div class="stage-item">
+            <div class="stage-num">A</div>
+            <div class="stage-content">
+              <h4>Advertising & Public Relations</h4>
+              <p>Advertising (print, broadcast, social media) manages demand. Public relations influences public opinion and shapes the company's image.</p>
+            </div>
+          </div>
+          <div class="stage-item">
+            <div class="stage-num">B</div>
+            <div class="stage-content">
+              <h4>Political Activity</h4>
+              <p>Influencing government in making legislations — for example, lobbying on tax policies to benefit the industry.</p>
+            </div>
+          </div>
+          <div class="stage-item">
+            <div class="stage-num">C</div>
+            <div class="stage-content">
+              <h4>Trade Associations</h4>
+              <p>Working with other organizations having similar interests — e.g., hand tool manufacturers associations, auto parts manufacturers groups.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- SECTION 6: INTERNATIONAL ENVIRONMENT -->
+<!-- ═══════════════════════════════════ -->
+<section class="section section-alt" id="international">
+  <div class="page-wrap">
+    <div class="section-header">
+      <div class="section-icon icon-amber">🌐</div>
+      <div>
+        <h2>International Environment</h2>
+        <p>Stages of internationalization, global management strategies, socio-cultural & economic dimensions</p>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-bottom:2rem">
+      <h3>🌍 Why Go Global?</h3>
+      <p>Companies like Coca-Cola, Kellogg's, McDonald's, GM, Walmart, FedEx and Nike rely on international business for a substantial part of their profits. <strong style="color:var(--amber-light)">Companies that think globally have a competitive advantage.</strong> Siemens moved its electronic ultrasound facility to the US; DuPont shifted electronics operations to Japan; Samsung shifted semiconductor facility to Silicon Valley.</p>
+    </div>
+
+    <!-- Four Stages -->
+    <h3 style="font-family:'Playfair Display',serif;color:var(--navy);font-size:1.2rem;margin-bottom:1.2rem">📈 Four Stages of International Business</h3>
+    <div class="card-grid card-grid-4" style="margin-bottom:2rem">
+      <div class="card" style="border-top:4px solid #3498db;text-align:center">
+        <div style="font-size:2rem;margin-bottom:0.5rem">🏠</div>
+        <h3 style="justify-content:center">Domestic Stage</h3>
+        <p>Market potential limited to home country. All production and marketing facilities are located domestically.</p>
+      </div>
+      <div class="card" style="border-top:4px solid #2ecc71;text-align:center">
+        <div style="font-size:2rem;margin-bottom:0.5rem">✈️</div>
+        <h3 style="justify-content:center">International Stage</h3>
+        <p>Exports increase. Company establishes an international division to handle marketing of products in different countries.</p>
+      </div>
+      <div class="card" style="border-top:4px solid #e67e22;text-align:center">
+        <div style="font-size:2rem;margin-bottom:0.5rem">🏭</div>
+        <h3 style="justify-content:center">Multinational Stage</h3>
+        <p>Marketing and production facilities in many countries. <strong>More than one-third</strong> of sales come from outside the home country.</p>
+      </div>
+      <div class="card" style="border-top:4px solid #9b59b6;text-align:center">
+        <div style="font-size:2rem;margin-bottom:0.5rem">🌏</div>
+        <h3 style="justify-content:center">Global (Stateless) Stage</h3>
+        <p>Making sales and acquiring resources wherever best opportunities are available at the lowest cost. No single home country.</p>
+      </div>
+    </div>
+
+    <!-- International Environments Sub-sections -->
+    <div class="card-grid card-grid-3" style="margin-bottom:2rem">
+      <div class="card card-accent">
+        <h3>💰 Economic Environment (International)</h3>
+        <ul>
+          <li><strong>Income:</strong> Per capita income and purchasing power are low in LDCs (Less Developing Countries)</li>
+          <li><strong>Infrastructure:</strong> Less communication, power shortages in LDCs</li>
+          <li><strong>Resource & Product Markets:</strong> Some raw materials may not be available</li>
+          <li><strong>Exchange Rates:</strong> Directly affect imports and exports</li>
+        </ul>
+      </div>
+      <div class="card card-accent">
+        <h3>⚖️ Legal-Political Environment (International)</h3>
+        <ul>
+          <li><strong>Political Risk:</strong> Takeover of property by government, violence</li>
+          <li><strong>Political Instability:</strong> Riots, civil disorders, frequent government changes</li>
+          <li><strong>Laws & Regulations:</strong> Rules differ by country — labeling, consumer protection, children in advertising, competitive claims</li>
+        </ul>
+      </div>
+      <div class="card card-accent">
+        <h3>🤝 Trade Agreements & Bodies</h3>
+        <ul>
+          <li><strong>WTO</strong> — World Trade Organization & GATT</li>
+          <li><strong>EU</strong> — European Union (27 countries, one currency)</li>
+          <li><strong>NAFTA</strong> — North American Free Trade Area (US, Canada, Mexico)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Socio-cultural in International -->
+    <div class="card" style="margin-bottom:2rem">
+      <h3>🌏 Socio-cultural Dimensions (International)</h3>
+      <div class="card-grid card-grid-3" style="margin-top:0.8rem;box-shadow:none;border:none;padding:0">
+        <div style="background:#f7f9fc;border-radius:10px;padding:1rem">
+          <h4 style="color:var(--navy);font-size:0.9rem;font-weight:600;margin-bottom:0.4rem">⚖️ Power Distance</h4>
+          <p style="font-size:0.83rem;color:var(--text-muted)">The degree of inequality in power that is accepted by members of the society.</p>
+        </div>
+        <div style="background:#f7f9fc;border-radius:10px;padding:1rem">
+          <h4 style="color:var(--navy);font-size:0.9rem;font-weight:600;margin-bottom:0.4rem">🌀 Uncertainty Avoidance</h4>
+          <p style="font-size:0.83rem;color:var(--text-muted)">Intolerance for uncertainty and ambiguity in different cultures.</p>
+        </div>
+        <div style="background:#f7f9fc;border-radius:10px;padding:1rem">
+          <h4 style="color:var(--navy);font-size:0.9rem;font-weight:600;margin-bottom:0.4rem">👤 Individualism vs Collectivism</h4>
+          <p style="font-size:0.83rem;color:var(--text-muted)">Individual achievement versus group harmony and collective goals.</p>
+        </div>
+        <div style="background:#f7f9fc;border-radius:10px;padding:1rem">
+          <h4 style="color:var(--navy);font-size:0.9rem;font-weight:600;margin-bottom:0.4rem">♂️♀️ Masculinity vs Femininity</h4>
+          <p style="font-size:0.83rem;color:var(--text-muted)">Assertiveness and competition (masculinity) vs. relationships and cooperation (femininity).</p>
+        </div>
+        <div style="background:#f7f9fc;border-radius:10px;padding:1rem">
+          <h4 style="color:var(--navy);font-size:0.9rem;font-weight:600;margin-bottom:0.4rem">🏠 Ethnocentricity</h4>
+          <p style="font-size:0.83rem;color:var(--text-muted)">Considering one's own culture superior. Affects demand for domestic vs. foreign goods.</p>
+        </div>
+        <div style="background:#f7f9fc;border-radius:10px;padding:1rem">
+          <h4 style="color:var(--navy);font-size:0.9rem;font-weight:600;margin-bottom:0.4rem">🌐 Social Values</h4>
+          <p style="font-size:0.83rem;color:var(--text-muted)">Core cultural values that differ by nation and affect consumer behavior and business practices.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Global Management Strategies -->
+    <h3 style="font-family:'Playfair Display',serif;color:var(--navy);font-size:1.2rem;margin-bottom:1.2rem">🔧 Managing in the Global World</h3>
+    <div class="card-grid card-grid-2" style="margin-bottom:1.5rem">
+      <div class="card">
+        <h3>📤 Entry Strategies</h3>
+        <ul>
+          <li><strong>Global Outsourcing</strong> — regardless of country</li>
+          <li><strong>Exporting</strong> — produce at home, sell abroad</li>
+          <li><strong>Countertrade</strong> — barter of products</li>
+          <li><strong>Licensing</strong> — licensor to licensee</li>
+          <li><strong>Franchising</strong> — complete package to franchisee</li>
+          <li><strong>Direct Investing</strong> — Joint Ventures, Wholly Owned Foreign Affiliate, Greenfield Ventures</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🌐 Network Effects Strategy</h3>
+        <ul>
+          <li><strong>Primarily Local</strong> — needs local force; acquisition of local companies is the easiest option</li>
+          <li><strong>Primarily Global</strong> — customer acquisition in many countries; needs substantial global presence</li>
+          <li><strong>Both Local & Global</strong> — requires local presence and awareness of key global opportunities simultaneously</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Globalize vs Harness Table -->
+    <h3 style="font-family:'Playfair Display',serif;color:var(--navy);font-size:1.1rem;margin-bottom:0.8rem">📊 Comparison: Globalize Best vs. Harness the World</h3>
+    <div style="overflow-x:auto;margin-bottom:2rem">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Characteristic</th>
+            <th>Globalize the Best You Offer</th>
+            <th>Harness the Best the World Offers</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-label">Focus</td>
+            <td>On company's best capabilities</td>
+            <td>On world's largest gaps/needs</td>
+          </tr>
+          <tr>
+            <td class="col-label">Ownership</td>
+            <td>Owns core assets</td>
+            <td>Does not own core assets</td>
+          </tr>
+          <tr>
+            <td class="col-label">Global Timing</td>
+            <td>Becomes global when business matures</td>
+            <td>Global from day one</td>
+          </tr>
+          <tr>
+            <td class="col-label">Requirement for Success</td>
+            <td>Handful of countries sufficient</td>
+            <td>Requires large global span for success</td>
+          </tr>
+          <tr>
+            <td class="col-label">Network Effects</td>
+            <td>Less likely to use</td>
+            <td>More likely to use</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- SECTION 7: TECHNOLOGY & AI -->
+<!-- ═══════════════════════════════════ -->
+<section class="section" id="technology">
+  <div class="page-wrap">
+    <div class="section-header">
+      <div class="section-icon icon-purple">🤖</div>
+      <div>
+        <h2>Technological Environment</h2>
+        <p>How AI is likely to affect organizations and their workforce</p>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-bottom:2rem">
+      <h3>🌐 The Digital Transformation Context</h3>
+      <p>COVID enforced compulsory digitization. Technology is now entrenched in every facet of life, work, and commerce. It is practically impossible to produce or consume without a digital identity. <strong style="color:var(--amber-light)">AI has gone mainstream</strong>, with proliferation of services across the entire data value chain — from data acquisition to machine learning and algorithm training.</p>
+    </div>
+
+    <h3 style="font-family:'Playfair Display',serif;color:var(--navy);font-size:1.2rem;margin-bottom:1rem">🔑 Key AI Capabilities & Impacts</h3>
+    <div class="ai-feature-grid" style="margin-bottom:2rem">
+      <div class="ai-card">
+        <h4>🔍 Pattern Recognition</h4>
+        <p>AI's core competence is identifying and predicting patterns among apparently unrelated piles of data. "Artificial insights" help enterprises spot problems, identify new opportunities, and drive innovation.</p>
+      </div>
+      <div class="ai-card">
+        <h4>⚙️ Process Automation</h4>
+        <p>Enterprises can extract process efficiencies and organizational productivity by automating clerical processes. AI can make sense of and create text, images, and voice at acceptable levels.</p>
+      </div>
+      <div class="ai-card">
+        <h4>📊 Data Science Demand</h4>
+        <p><strong>'Data Scientist'</strong> is likely to be one of the most prized designations in medium to large enterprises. Enterprises need in-house expertise to direct data, ML, and AI service providers.</p>
+      </div>
+      <div class="ai-card">
+        <h4>🥽 AR/VR & IoT</h4>
+        <p>Augmented and virtual reality applications will grow in manufacturing, commerce, and entertainment. <strong>5G</strong> connectivity enables extremely large numbers of connected devices with high-speed transfer — enabling IoT and autonomous machines.</p>
+      </div>
+      <div class="ai-card">
+        <h4>🔒 Cyber Security</h4>
+        <p>As more things get digitized, enterprises face threats: denial of service, device infiltration, data theft, fake data. Granular access protocols around who needs to know what and from where are the future.</p>
+      </div>
+      <div class="ai-card">
+        <h4>🔗 Blockchain & Crypto</h4>
+        <p>Blockchain technology will bring greater transparency in supply chains, automate secured payment settlements and inventory management, and provide immutable records of transactions and operations.</p>
+      </div>
+    </div>
+
+    <!-- AI Limitations -->
+    <div class="card-grid card-grid-2" style="margin-bottom:2rem">
+      <div class="card" style="border-top:3px solid #e74c3c">
+        <h3>⚠️ Two Major Problems with AI</h3>
+        <ul>
+          <li><strong>Cannot explain its decisions</strong> — Enterprises need to explain their processes and fix accountability</li>
+          <li><strong>Copies the past into the future</strong> — AI learns from past data, limiting its ability to handle genuinely novel situations</li>
+          <li>AI developers must find ways to add context and a value system to data-crunching algorithms</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:3px solid #27ae60">
+        <h3>✅ AI as a Collaborative Tool</h3>
+        <ul>
+          <li>AI only collects info at a scale humanly impossible and correlates at the speed of light</li>
+          <li>Usefulness depends on the <strong>kind and quality of data</strong> fed by the user</li>
+          <li><strong>Prompts</strong> are key building blocks of AI — users must ask the right questions</li>
+          <li>Employees must never surrender their <em>scepticism and judgement</em></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Employee Training -->
+    <div class="isro-callout" style="background:linear-gradient(135deg,#eef2ff,#e0e7ff);border-color:#6366f1">
+      <h3 style="color:#3730a3">🎓 Workforce Preparedness for AI</h3>
+      <div class="isro-grid">
+        <div class="isro-pillar" style="border-left-color:#6366f1">
+          <h4>The AI Skills Gap</h4>
+          <p>Despite growing up in a digital era, most workers lack specialized knowledge to effectively leverage AI. This gap between AI investment and workforce preparedness creates a significant barrier.</p>
+        </div>
+        <div class="isro-pillar" style="border-left-color:#6366f1">
+          <h4>Structured Training</h4>
+          <p>Comprehensive upskilling programs focusing on both technical competencies and emotional barriers lead to significantly better adoption rates than purely technical approaches.</p>
+        </div>
+        <div class="isro-pillar" style="border-left-color:#6366f1">
+          <h4>Modular Thinking</h4>
+          <p>Train employees to ask the right questions and prompt the machine piece by piece. While humans take intuitive shortcuts, machines process data dataset by dataset.</p>
+        </div>
+        <div class="isro-pillar" style="border-left-color:#6366f1">
+          <h4>Business Leader Responsibility</h4>
+          <p>Leaders must invest in computing hardware/software and establish suitable workflows. AI is not magic — only AI-trained employees can make it work to improve enterprise productivity and profitability.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Changes to Work -->
+    <div class="highlight-box" style="margin-top:2rem">
+      <h3>🔄 How AI Has Already Changed Business</h3>
+      <div class="card-grid card-grid-3" style="margin-top:0.8rem;gap:0.8rem">
+        <div style="background:rgba(255,255,255,0.1);border-radius:8px;padding:0.9rem">
+          <p style="color:rgba(255,255,255,0.9);font-size:0.83rem">🔎 Internet searches replaced by <strong style="color:var(--amber-light)">suggested research</strong></p>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border-radius:8px;padding:0.9rem">
+          <p style="color:rgba(255,255,255,0.9);font-size:0.83rem">💬 Customers and employees talking to <strong style="color:var(--amber-light)">chatbots</strong></p>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border-radius:8px;padding:0.9rem">
+          <p style="color:rgba(255,255,255,0.9);font-size:0.83rem">✍️ Communication shaped by <strong style="color:var(--amber-light)">generative AI tools</strong></p>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border-radius:8px;padding:0.9rem">
+          <p style="color:rgba(255,255,255,0.9);font-size:0.83rem">🔧 Products getting <strong style="color:var(--amber-light)">digital twins</strong> for servicing & innovation</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border-radius:8px;padding:0.9rem">
+          <p style="color:rgba(255,255,255,0.9);font-size:0.83rem">🤝 AI turning into <strong style="color:var(--amber-light)">personal AI assistants</strong> for specific tasks</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border-radius:8px;padding:0.9rem">
+          <p style="color:rgba(255,255,255,0.9);font-size:0.83rem">🏗️ Psychological safety around AI <strong style="color:var(--amber-light)">transforms resistance into innovation</strong></p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:0.8rem">
+    <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="36" height="36" rx="8" fill="#e8a020"/>
+      <path d="M8 24 Q18 14 28 24" stroke="white" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <polygon points="18,8 27,13 18,18 9,13" fill="white"/>
+      <line x1="27" y1="13" x2="27" y2="19" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="27" cy="20" r="1.5" fill="white"/>
+    </svg>
+    <span style="font-family:'Playfair Display',serif;font-size:1.1rem;color:white">Scholar<strong style="color:var(--amber)">Nest</strong></span>
+  </div>
+  <p>Business Environment & Management — Complete Study Notes</p>
+  <p style="margin-top:0.4rem;font-size:0.78rem;opacity:0.6">Covers: Socio-cultural · Economic · Task Environment · Legal-Political · Organization-Environment Relationship · International Environment · Technology & AI</p>
+  <p style="margin-top:0.4rem;font-size:0.78rem;opacity:0.5">ISRO case study sourced from Indian Management, August 2019 by J Ravisankar.</p>
+</footer>
+
+<script>
+  // Scroll progress indicator
+  window.addEventListener('scroll', () => {
+    const el = document.getElementById('scrollProgress');
+    const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    el.style.width = scrolled + '%';
+  });
+</script>
+</body>
+</html>
